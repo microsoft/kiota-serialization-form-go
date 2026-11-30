@@ -65,6 +65,24 @@ func TestWriteISODurationValue(t *testing.T) {
 	assert.Equal(t, fmt.Sprintf("key=%v", value), string(result[:]))
 }
 
+func TestWriteTimeValuePreservesFractionalSeconds(t *testing.T) {
+	value := time.Date(2024, 3, 5, 10, 20, 30, 123456789, time.UTC)
+	serializer := NewFormSerializationWriter()
+	err := serializer.WriteTimeValue("key", &value)
+	assert.Nil(t, err)
+	result, err := serializer.GetSerializedContent()
+	assert.Nil(t, err)
+	assert.Equal(t, "key=2024-03-05T10%3A20%3A30.123456789Z", string(result))
+
+	parseNode, err := NewFormParseNode(result)
+	assert.Nil(t, err)
+	child, err := parseNode.GetChildNode("key")
+	assert.Nil(t, err)
+	parsed, err := child.GetTimeValue()
+	assert.Nil(t, err)
+	assert.True(t, value.Equal(*parsed))
+}
+
 func TestWriteTimeOnlyValue(t *testing.T) {
 	serializer := NewFormSerializationWriter()
 	value := absser.NewTimeOnly(referenceTime())
