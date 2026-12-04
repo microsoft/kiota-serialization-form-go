@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.9](https://github.com/microsoft/kiota-serialization-form-go/compare/v1.1.8...v1.1.9) (2026-12-04)
+
+
+### Bug Fixes
+
+* preserve fractional seconds when serializing date-times ([9908402](https://github.com/microsoft/kiota-serialization-form-go/commit/9908402328bafab298bb4309a25484a20c72d236))
+* preserve fractional seconds when serializing date-times ([a13dabc](https://github.com/microsoft/kiota-serialization-form-go/commit/a13dabc203960733d569078203b0f9a60bc6ab7f))
+
 ## [1.1.8](https://github.com/microsoft/kiota-serialization-form-go/compare/v1.1.7...v1.1.8) (2026-11-16)
 
 
