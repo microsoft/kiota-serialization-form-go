@@ -143,9 +143,14 @@ func (w *FormSerializationWriter) WriteFloat32Value(key string, value *float32) 
 	if w == nil {
 		return errors.New("writer cannot be nil")
 	}
+	if key != "" && value != nil {
+		w.writePropertyName(key)
+	}
 	if value != nil {
-		cast := float64(*value)
-		return w.WriteFloat64Value(key, &cast)
+		w.writeRawValue(strconv.FormatFloat(float64(*value), 'f', -1, 32))
+	}
+	if key != "" && value != nil {
+		w.writePropertySeparator()
 	}
 	return nil
 }
