@@ -1206,3 +1206,13 @@ func TestFormSerialization_EndToEndIncrementalRoundTrip(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, []interface{}{ref("go"), ref("kiota"), ref("sdk")}, parsedTags)
 }
+
+func TestWriteFloat32ValueUsesFloat32Precision(t *testing.T) {
+	serializer := NewFormSerializationWriter()
+	value := float32(0.1)
+	require.NoError(t, serializer.WriteFloat32Value("single", &value))
+	require.NoError(t, serializer.WriteCollectionOfFloat32Values("many", []float32{34.1, -2.7}))
+	result, err := serializer.GetSerializedContent()
+	require.NoError(t, err)
+	assert.Equal(t, "single=0.1&many=34.1&many=-2.7", string(result))
+}
